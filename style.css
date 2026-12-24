@@ -1,0 +1,428 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --main: #6a55d8;
+  --main-dark: #5542b8;
+  --text: #2f2b4a;
+  --text-light: #67628a;
+  --card: #ffffff;
+  --border: #dcd7f5;
+  --light: #f1eeff;
+  --red: #c0304f;
+}
+
+/* чтобы hidden работал даже у блоков с display: flex */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #e4dcff, #d5ecff) fixed;
+}
+
+/* шапка */
+.header {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.header__title {
+  font-size: 28px;
+}
+
+.header__buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* кнопки */
+.btn {
+  padding: 11px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--light);
+}
+
+.btn--main {
+  border-color: var(--main);
+  background: var(--main);
+  color: #ffffff;
+}
+
+.btn--main:hover {
+  background: var(--main-dark);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--main);
+  outline-offset: 2px;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 20px 32px;
+}
+
+/* вкладки городов */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.tab__name,
+.tab__delete {
+  border: none;
+  border-radius: 20px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab__name {
+  min-width: 0;
+  padding: 9px 16px;
+  overflow-wrap: anywhere;
+}
+
+.tab__delete {
+  padding: 9px 14px 9px 4px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.tab--active {
+  border-color: var(--main);
+  background: var(--main);
+  color: #ffffff;
+}
+
+/* загрузка, ошибка и пустой экран */
+.loader,
+.error,
+.empty {
+  padding: 48px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  border-radius: 24px;
+  background: var(--card);
+  text-align: center;
+}
+
+.error p {
+  color: var(--red);
+}
+
+.loader__circle {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--border);
+  border-top-color: var(--main);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* погода сейчас */
+.current {
+  padding: 28px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #6a55d8, #3f70c4);
+  color: #ffffff;
+}
+
+.current__place {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+.current__info {
+  margin: 14px 0 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.current__icon {
+  font-size: 60px;
+  line-height: 1.2;
+}
+
+.current__temp {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.current__text {
+  font-size: 18px;
+}
+
+.current__details {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  list-style: none;
+}
+
+/* прогноз по дням */
+.weather__subtitle {
+  margin: 26px 0 14px;
+  font-size: 20px;
+}
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.day {
+  min-width: 0;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-radius: 20px;
+  background: var(--card);
+  text-align: center;
+}
+
+.day__name {
+  font-weight: 700;
+}
+
+.day__date,
+.day__text,
+.day__min {
+  color: var(--text-light);
+}
+
+.day__date,
+.day__text {
+  font-size: 14px;
+}
+
+.day__icon {
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.day__temp {
+  margin-top: auto;
+}
+
+.day__max {
+  font-weight: 700;
+}
+
+.weather__updated {
+  margin-top: 16px;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.footer {
+  padding: 16px 20px;
+  color: var(--text-light);
+  font-size: 14px;
+  text-align: center;
+}
+
+.footer a {
+  color: var(--main-dark);
+}
+
+/* модальное окно */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  padding: 20px;
+  display: flex;
+  overflow-y: auto;
+  background: rgba(47, 43, 74, 0.55);
+}
+
+.modal__window {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--card);
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--light);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal__title {
+  padding-right: 44px;
+  font-size: 22px;
+}
+
+.modal__hint {
+  margin: 8px 0 18px;
+  color: var(--text-light);
+}
+
+.modal__label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field__input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--main);
+}
+
+.field__input--error {
+  border-color: var(--red);
+}
+
+/* список раздвигает форму поэтому ничо не перекрывает */
+.field__list {
+  max-height: 220px;
+  margin-top: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  list-style: none;
+}
+
+.field__item {
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.field__item:hover {
+  background: var(--light);
+}
+
+.field__error {
+  min-height: 20px;
+  margin: 6px 0 12px;
+  color: var(--red);
+  font-size: 14px;
+}
+
+.modal__submit {
+  width: 100%;
+}
+
+/* планшеты */
+@media (max-width: 768px) {
+  .forecast {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* телефоны */
+@media (max-width: 520px) {
+  .header__title {
+    font-size: 24px;
+  }
+
+  .header__buttons {
+    width: 100%;
+  }
+
+  .header__buttons .btn {
+    flex: 1;
+  }
+
+  .current {
+    padding: 22px;
+  }
+
+  .current__icon {
+    font-size: 46px;
+  }
+
+  .current__temp {
+    font-size: 50px;
+  }
+
+  .forecast {
+    grid-template-columns: 1fr;
+  }
+}

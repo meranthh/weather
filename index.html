@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Прогноз погоды</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="header__title">Прогноз погоды</h1>
+    <div class="header__buttons">
+      <button class="btn" id="refreshBtn" type="button">Обновить</button>
+      <button class="btn btn--main" id="addCityBtn" type="button">+ Город</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <nav class="tabs" id="tabs" aria-label="Список городов"></nav>
+
+    <!-- загрузка -->
+    <div class="loader" id="loader" role="status" hidden>
+      <div class="loader__circle"></div>
+      <p>Загружаем погоду...</p>
+    </div>
+
+    <!-- ошибка запроса -->
+    <div class="error" id="errorBox" role="alert" hidden>
+      <p id="errorText"></p>
+      <button class="btn btn--main" id="retryBtn" type="button">Попробовать снова</button>
+    </div>
+
+    <!-- если еще нет ни одного города -->
+    <div class="empty" id="emptyBox" hidden>
+      <p>Пока не выбран ни один город</p>
+      <button class="btn btn--main" id="emptyAddBtn" type="button">Добавить город</button>
+    </div>
+
+    <!-- сама погода -->
+    <section class="weather" id="weather" hidden>
+      <div class="current">
+        <h2 class="current__place" id="placeName"></h2>
+        <div class="current__info">
+          <span class="current__icon" id="currentIcon"></span>
+          <span class="current__temp" id="currentTemp"></span>
+        </div>
+        <p class="current__text" id="currentText"></p>
+        <ul class="current__details">
+          <li>Ощущается как: <b id="feelsLike"></b></li>
+          <li>Влажность: <b id="humidity"></b></li>
+          <li>Ветер: <b id="wind"></b></li>
+        </ul>
+      </div>
+
+      <h3 class="weather__subtitle">Прогноз по дням</h3>
+      <div class="forecast" id="forecast"></div>
+      <p class="weather__updated" id="updatedAt"></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Данные о погоде: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+  </footer>
+
+  <!-- модальное окно с формой города -->
+  <div class="modal" id="cityModal" hidden>
+    <div class="modal__window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" id="closeModalBtn" type="button" aria-label="Закрыть">&times;</button>
+      <h2 class="modal__title" id="modalTitle">Добавить город</h2>
+      <p class="modal__hint" id="modalHint"></p>
+
+      <form id="cityForm" autocomplete="off" novalidate>
+        <label class="modal__label" for="cityInput">Название города</label>
+        <div class="field">
+          <input class="field__input" id="cityInput" type="text" placeholder="Например, Казань">
+          <ul class="field__list" id="cityList" hidden></ul>
+        </div>
+        <p class="field__error" id="cityError" role="alert"></p>
+        <button class="btn btn--main modal__submit" type="submit">Добавить</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

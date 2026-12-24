@@ -5,6 +5,11 @@
 **Деплой:** https://meranthh.github.io/weather/  
 **Видео:** 
 
+
+https://github.com/user-attachments/assets/8f3a8bec-02db-4faa-a456-11a0a50d0f40
+
+
+
 ## Что умеет
 
 - запрашивает геолокацию при первом открытии
